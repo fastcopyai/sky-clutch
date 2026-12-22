@@ -1,4 +1,4 @@
-import { newGame, step, tap, summary, addScore, multiplier, ROUND_MS, CLUTCH_EVERY_MS } from "./core.js";
+import { newGame, step, tap, summary, addScore, multiplier, ROUND_MS, CLUTCH_EVERY_MS, botStep } from "./core.js";
 
 const $ = (id) => document.getElementById(id);
 const canvas = $("sky");
@@ -13,6 +13,7 @@ function resize() {
 }
 addEventListener("resize", resize);
 resize();
+window.addEventListener("pointerdown", () => { lastInteraction = Date.now(); attract = null; }, { capture: true });
 
 // ---------- leaderboard (per day, local to the booth device) ----------
 const today = () => new Date().toISOString().slice(0, 10);
@@ -43,9 +44,11 @@ function beep(freq, ms = 90, type = "sine", gain = 0.15) {
 
 // ---------- state ----------
 let game = null;
+let attract = null;
 let mode = "solo";          // "solo" | "duel"
 let duel = null;            // { seed, first: summary|null }
 let last = 0;
+let lastInteraction = Date.now();
 let fx = [];                // floating score texts and bursts
 let clouds = makeBackdrop();
 let lastResult = null;
@@ -215,6 +218,19 @@ function frame(now) {
     const m = multiplier(game.combo);
     $("hud-combo").textContent = game.combo >= 2 ? `${game.combo} combo${m > 1 ? " ×" + m : ""}` : "";
     if (game.over) finish();
+  } else if (attract) {
+    botStep(attract, dt);
+    if (attract.over) attract = null;
+    const unit = Math.min(W, H);
+    for (const tg of attract.targets) {
+      const left = Math.max(0, (tg.dies - attract.t) / (tg.dies - attract.born));
+      const r = tg.r * unit * (0.75 + 0.25 * left);
+      const x = tg.x * W, y = tg.y * H;
+      if (tg.kind === "storm") drawCloud(x, y, r, "#ff4d5e", "#ff4d5e");
+      else drawCloud(x, y, r, "#ffd54a", "#ffd54a");
+    }
+  } else if (Date.now() - lastInteraction > 20000) {
+    attract = newGame(Date.now());
   }
 
   ctx.textAlign = "center";
