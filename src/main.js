@@ -220,16 +220,17 @@ function frame(now) {
     if (game.over) finish();
   } else if (attract) {
     botStep(attract, dt);
-    if (attract.over) attract = null;
     const unit = Math.min(W, H);
     for (const tg of attract.targets) {
-      const left = Math.max(0, (tg.dies - attract.t) / (tg.dies - attract.born));
+      const left = Math.max(0, (tg.dies - attract.t) / (tg.dies - tg.born));
       const r = tg.r * unit * (0.75 + 0.25 * left);
       const x = tg.x * W, y = tg.y * H;
       if (tg.kind === "storm") drawCloud(x, y, r, "#ff4d5e", "#ff4d5e");
+      else if (tg.kind === "ally") drawCloud(x, y, r, "#5ab4ff");
       else drawCloud(x, y, r, "#ffd54a", "#ffd54a");
     }
-  } else if (Date.now() - lastInteraction > 20000) {
+    if (attract.over) attract = null;
+  } else if (!$("attract").hidden && Date.now() - lastInteraction > 20000) {
     attract = newGame(Date.now());
   }
 
