@@ -44,7 +44,7 @@ export function newGame(seed = Date.now()) {
 export function difficulty(t) {
   const k = Math.min(1, t / ROUND_MS);
   return {
-    radius: 0.085 - 0.04 * k,
+    radius: Math.max(0.04, 0.085 - 0.04 * k),
     life: 1500 - 650 * k,
     gap: 750 - 420 * k,
     allyChance: 0.12 + 0.13 * k,
@@ -113,6 +113,18 @@ export function step(g, dt) {
   if (g.t >= ROUND_MS || g.lives <= 0) {
     g.over = true;
     g.events.push({ type: "over" });
+  }
+  return g;
+}
+
+export function botStep(g, dt) {
+  step(g, dt);
+  if (g.over) return g;
+  for (const tg of g.targets) {
+    if (tg.kind === "storm" && g.t >= tg.born + 500) {
+      tap(g, tg.x, tg.y);
+      break;
+    }
   }
   return g;
 }
