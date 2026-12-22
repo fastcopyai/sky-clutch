@@ -32,7 +32,7 @@ npm start          # serves the folder on http://localhost:5173
 npm test           # game-rule unit tests (node:test)
 ```
 
-Or open the hosted version: DEMO_URL_HERE. On a tablet, use "Add to Home Screen" for full-screen kiosk mode.
+Or open the hosted version: https://fastcopyai.github.io/sky-clutch/. On a tablet, use "Add to Home Screen" for full-screen kiosk mode.
 
 ## Code map
 
