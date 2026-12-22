@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { newGame, step, tap, summary, addScore, ROUND_MS } from "../src/core.js";
+import { newGame, step, tap, summary, addScore, ROUND_MS, botStep } from "../src/core.js";
 
 const run = (g, ms) => { for (let t = 0; t < ms; t += 16) step(g, 16); return g; };
 
@@ -49,3 +49,8 @@ test("leaderboard keeps top 10, 3-letter tags only", () => {
   assert.equal(b.length, 10); assert.equal(b[0].score, 110); assert.equal(b[0].name, "JOS");
 });
 
+test("bot plays", () => {
+  const g = newGame(1);
+  for (let i = 0; i < 500; i++) botStep(g, 16);
+  assert.ok(g.hits > 0);
+});
