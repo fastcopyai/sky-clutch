@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0b1d3a">
+<title>Sky Clutch · booth mini game</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<canvas id="sky"></canvas>
+
+<div id="hud" hidden>
+  <div class="pill" id="hud-score">0</div>
+  <div class="pill" id="hud-time">45</div>
+  <div class="pill" id="hud-lives">♥♥♥</div>
+  <div class="pill" id="hud-combo"></div>
+</div>
+<div id="banner" hidden></div>
+
+<section id="attract" class="panel">
+  <h1>SKY <span>CLUTCH</span></h1>
+  <p class="tag">45 seconds. Pop the storm clouds. Spare your teammates. Win the clutch.</p>
+  <div class="how">
+    <div><i class="dot storm"></i> Tap red storms fast: faster = more points</div>
+    <div><i class="dot ally"></i> Blue clouds are teammates: hit one, lose a life</div>
+    <div><i class="dot core"></i> CLUTCH! 3 gold cores, 1.4 s, get all three for +500</div>
+  </div>
+  <div class="buttons">
+    <button id="btn-solo" class="big">TAP TO PLAY</button>
+    <button id="btn-duel">DUEL · same round for 2 fans</button>
+  </div>
+  <ol id="board-attract" class="board"></ol>
+</section>
+
+<section id="result" class="panel" hidden>
+  <h2 id="res-title">Clutch Master</h2>
+  <div id="res-score" class="score">0</div>
+  <div class="stats">
+    <div><b id="res-acc">0%</b><span>accuracy</span></div>
+    <div><b id="res-react">0 ms</b><span>avg reaction</span></div>
+    <div><b id="res-combo">0</b><span>best combo</span></div>
+    <div><b id="res-clutch">0/4</b><span>clutches</span></div>
+  </div>
+  <div id="name-entry">
+    <p>Your 3-letter tag for today's board</p>
+    <div class="letters">
+      <button data-i="0" class="letter">A</button><button data-i="1" class="letter">A</button><button data-i="2" class="letter">A</button>
+    </div>
+    <button id="btn-save" class="big">SAVE</button>
+  </div>
+  <p id="duel-line" hidden></p>
+  <ol id="board-result" class="board"></ol>
+  <button id="btn-again">NEXT FAN</button>
+</section>
+
+<footer id="staff">Hold here 3 s to reset today's board</footer>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
